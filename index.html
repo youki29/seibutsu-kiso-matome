@@ -84,19 +84,58 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}
 td,th{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:var(--paper);white-space:nowrap}
 
-/* timeline */
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
-.chip{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:4px 12px;font-size:.88rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-ol.tl{list-style:none;margin:0;padding:0;position:relative}
-ol.tl::before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--rule)}
-.tl li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:8px 0;position:relative}
-.tl .y{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:1.1rem;text-align:right}
-.tl li::after{content:"";position:absolute;left:57px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--sheet);border:3px solid var(--c,var(--ink))}
-.tl .ev{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:8px 12px}
-.tl .tag{display:inline-block;font-size:.75rem;padding:0 8px;border-radius:999px;color:#fff;background:var(--c);margin-right:6px;vertical-align:2px}
-.tl .ev small{display:block;color:var(--sub);font-size:.85rem;line-height:1.6;margin-top:2px}
-.tl li.big .ev{border:2px solid var(--red)}
+/* flow */
+.fl-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.fl-ctl .btn{min-height:44px}
+.fl-n{color:var(--sub);font-size:.9rem}
+.fl-say{background:var(--sheet);border:2px solid var(--red);border-radius:10px;padding:10px 14px;margin:0 0 14px;line-height:1.7}
+.fl-dock.on{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--rule);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px))}
+.fl-dock.on>*{max-width:856px;margin-left:auto;margin-right:auto}
+.fl-dock.on .fl-say{margin-bottom:0;font-size:.95rem}
+.fl-dock.on .fl-ctl{margin-bottom:8px}
+.flow.stepping{padding-bottom:230px}
+.fl-say b{color:var(--red)}
+.flow{--gap:10px;display:flex;flex-direction:column;align-items:stretch}
+.fbox{background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;transition:opacity .25s,box-shadow .25s;position:relative}
+.fbox .g{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:0 8px;margin-bottom:4px}
+.fbox .no{float:right;font-family:"Zen Old Mincho",serif;font-weight:900;color:var(--c);font-size:1.05rem;line-height:1.2}
+.fbox b{display:block;font-size:1rem;line-height:1.45}
+.fbox small{display:block;color:var(--sub);font-size:.84rem;line-height:1.6;margin-top:3px}
+.fbox.big{border-top:2px solid var(--red);border-right:2px solid var(--red);border-bottom:2px solid var(--red)}
+.fbox .who{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.fbox .who span{font-size:.72rem;border:1px solid var(--c);color:var(--ink);border-radius:6px;padding:0 6px;background:var(--paper)}
+.arw{height:26px;display:flex;justify-content:center;color:var(--sub)}
+.arw svg,.fork svg{display:block;width:100%;height:100%;overflow:visible}
+.arw svg{width:16px}
+.fork{height:34px;color:var(--sub)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lane{display:flex;flex-direction:column}
+.lane-h{text-align:center;font-weight:700;font-size:.9rem;color:#fff;background:var(--c);border-radius:8px;padding:6px 4px;line-height:1.35}
+.lane-h small{display:block;font-weight:400;font-size:.75rem;opacity:.92}
+.lane .arw{height:20px}
+.lane .fbox{flex:none}
+.lane .grow{flex:1}
+.flow.stepping .fbox{opacity:.22}
+.flow.stepping .fbox.seen{opacity:.6}
+.flow.stepping .fbox.on{opacity:1;box-shadow:0 0 0 3px var(--red)}
+.flow .fbox.pick{box-shadow:0 0 0 3px var(--c)}
+.memo{margin-top:8px}
+.memo svg{display:block;width:100%;max-width:420px;height:auto;margin:4px auto 0;color:var(--ink)}
+.memo text{font-size:12px;fill:currentColor}
+.fl-h{font-family:"Zen Old Mincho",serif;font-size:1.25rem;margin:28px 0 4px}
+.fl-note{color:var(--sub);font-size:.88rem;margin:0 0 10px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.cell{text-align:left;font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px}
+.cell b{display:block}
+.cell small{display:block;color:var(--sub);font-size:.82rem;line-height:1.55}
+.cell[aria-pressed="true"]{box-shadow:0 0 0 3px var(--c)}
+@media (max-width:520px){
+  .fbox{padding:8px 9px;border-left-width:5px}
+  .fbox b{font-size:.92rem}
+  .fbox small{font-size:.78rem}
+  .split{gap:6px}
+  .lane-h{font-size:.82rem}
+}
 
 /* cloze */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
@@ -126,10 +165,6 @@ footer{text-align:center;color:var(--sub);font-size:.8rem;padding:24px 16px 40px
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:520px){
   section.ch{padding:18px 14px}
-  ol.tl::before{left:46px}
-  .tl li{grid-template-columns:42px 1fr;gap:16px}
-  .tl li::after{left:41px}
-  .tl .y{font-size:.95rem}
 }
 .graph{display:block;width:100%;max-width:460px;height:auto;margin:8px auto;color:var(--ink)}
 .graph .ax{stroke:currentColor;stroke-width:1.5;fill:none}
@@ -375,9 +410,21 @@ body.sum-on.scrolled .totop{display:block}
   <!-- ===== 流れ ===== -->
   <div class="view" id="v-timeline">
     <div class="hero"><h1><span class="yr">FLOW</span>流れで覚える</h1>
-      <p>免疫の反応の順番を、ステップごとに並べました。ボタンで絞り込めます。赤枠は特に重要なステップです。</p></div>
-    <div class="filters" id="tlFilters"></div>
-    <ol class="tl" id="tl"></ol>
+      <p>病原体が入ってきてから、もう一度入ってくるまでを1枚の図にしました。抗原提示のあとで「細胞性免疫」と「体液性免疫」の2本に分かれ、最後に「免疫記憶」で合流します。「ステップで見る」で順番に進めます。</p></div>
+    <div class="fl-dock" id="flDock">
+    <div class="fl-ctl">
+      <button class="btn main" id="flStep">ステップで見る</button>
+      <button class="btn" id="flPrev" hidden>◀ 前へ</button>
+      <button class="btn" id="flNext" hidden>次へ ▶</button>
+      <button class="btn" id="flAll" hidden>全体を見る</button>
+      <span class="fl-n" id="flN"></span>
+    </div>
+    <div class="fl-say" id="flSay" hidden></div>
+    </div>
+    <div class="flow" id="flow"></div>
+    <h2 class="fl-h">登場する細胞</h2>
+    <p class="fl-note">色は働く場面です。タップするとその細胞が出てくる箱が光ります。</p>
+    <div class="cells" id="cells"></div>
   </div>
 
   <!-- ===== 穴埋め ===== -->
@@ -420,26 +467,47 @@ const CH = {
   plant:"植生と光合成"
 };
 
-/* ---------- 流れデータ（年の欄にステップ番号） ---------- */
-const REG = {
-  "物理・化学的防御":"#2B6CB0","自然免疫":"#2F855A","細胞性免疫":"#C05621","体液性免疫":"#805AD5","免疫記憶":"#D2283C"
+/* ---------- 流れデータ ---------- */
+const GC = {def:"#2B6CB0", nat:"#2F855A", bridge:"#B7791F", cell:"#C05621", hum:"#805AD5", mem:"#D2283C"};
+const GN = {def:"物理的・化学的防御", nat:"自然免疫", bridge:"自然免疫 → 獲得免疫", cell:"細胞性免疫", hum:"体液性免疫", mem:"免疫記憶"};
+// id, グループ, 見出し, 説明, 出てくる細胞, 重要
+const F = {
+  s1:["def","皮膚・粘膜で侵入を防ぐ","角質層、粘液・繊毛運動、汗や皮脂で体表を酸性に、ディフェンシン、リゾチーム",[]],
+  s2:["nat","入りこんだ病原体をすぐ攻撃","食細胞が食作用で取りこみ分解。NK細胞はがん細胞・感染細胞を壊す。感染部位では炎症が起こる",["マクロファージ","好中球","樹状細胞","NK細胞"],1],
+  s3:["bridge","樹状細胞がリンパ節へ移動し、抗原提示","取りこんだ病原体の断片を細胞表面に出して、T細胞に病原体の情報を示す",["樹状細胞","ヘルパーT細胞","キラーT細胞"],1],
+  c1:["cell","T細胞が活性化・増殖","ヘルパーT細胞とキラーT細胞が増えて、感染部位へ移動する",["ヘルパーT細胞","キラーT細胞"]],
+  c2:["cell","ヘルパーT細胞がマクロファージを活性化","食作用を強める。NK細胞・キラーT細胞の働きも強める",["ヘルパーT細胞","マクロファージ"]],
+  c3:["cell","キラーT細胞が感染細胞を直接攻撃","抗原の例：感染細胞・がん細胞・移植された細胞。臓器移植の拒絶反応もこのしくみ",["キラーT細胞"],1],
+  h1:["hum","ヘルパーT細胞がB細胞を活性化","B細胞も同じ抗原を認識している",["ヘルパーT細胞","B細胞"]],
+  h2:["hum","B細胞が増殖し、抗体産生細胞に分化","抗体産生細胞＝形質細胞",["B細胞","抗体産生細胞"]],
+  h3:["hum","抗体を体液中に放出","抗体（免疫グロブリン）が抗原とだけ結合＝抗原抗体反応。抗原の例：病原体や毒素",["抗体産生細胞"],1],
+  h4:["hum","抗体と結合した抗原を食作用で排除","抗原は不活性化され、マクロファージなどが効率よく取りこむ",["マクロファージ"]],
+  m1:["mem","一部が記憶細胞として残る","活性化したT細胞・B細胞の一部が、長く体内に残る",["記憶細胞"]],
+  m2:["mem","同じ抗原が再侵入 → 二次応答","記憶細胞がすぐ働き、短時間で多量の抗体ができる。だから一度かかった感染症にはかかりにくい",["記憶細胞"],1]
 };
-const TL = [
-  ["1","物理・化学的防御","皮膚・粘膜で侵入を防ぐ","角質層、粘液・繊毛運動、酸性の分泌物、ディフェンシン、リゾチーム"],
-  ["2","自然免疫","食細胞が食作用で取りこむ","マクロファージ・好中球・樹状細胞。炎症が起こる",1],
-  ["2","自然免疫","NK細胞が異常な細胞を壊す","がん細胞・感染細胞"],
-  ["3","自然免疫","樹状細胞がリンパ節へ移動","取りこんだ病原体の断片を表面に出す"],
-  ["4","細胞性免疫","抗原提示","樹状細胞がヘルパーT細胞・キラーT細胞に抗原を示す",1],
-  ["5","細胞性免疫","T細胞が活性化・増殖","感染部位へ移動する"],
-  ["6","細胞性免疫","ヘルパーT細胞がマクロファージを活性化","食作用を強め、NK細胞・キラーT細胞の働きも強める"],
-  ["7","細胞性免疫","キラーT細胞が感染細胞を直接攻撃","移植した臓器への拒絶反応もこのしくみ",1],
-  ["4","体液性免疫","抗原提示","樹状細胞がヘルパーT細胞に抗原を示す",1],
-  ["5","体液性免疫","ヘルパーT細胞がB細胞を活性化","B細胞も同じ抗原を認識している"],
-  ["6","体液性免疫","B細胞が増殖し抗体産生細胞に分化","抗体産生細胞＝形質細胞"],
-  ["7","体液性免疫","体液中に抗体を放出","抗体（免疫グロブリン）が抗原と結合＝抗原抗体反応",1],
-  ["8","体液性免疫","食作用で排除","抗体と結合した抗原をマクロファージなどが取りこむ"],
-  ["9","免疫記憶","記憶細胞が残る","活性化したT細胞・B細胞の一部"],
-  ["10","免疫記憶","二次応答","同じ抗原の再侵入に短時間・多量の反応",1]
+// ステップの順番（同じ段は同時に光る）
+const STEPS = [["s1"],["s2"],["s3"],["c1","h1"],["c2","h2"],["c3","h3"],["h4"],["m1"],["m2"]];
+const SAY = [
+  "まずは<b>入れないこと</b>。皮膚や粘膜が物理的・化学的に病原体の侵入を防ぎます。",
+  "入ってきたら<b>自然免疫</b>。食細胞が相手を選ばずに食べ、NK細胞が異常な細胞を壊します。すばやいけれど、相手を見分けません。",
+  "ここが<b>つなぎ目</b>。病原体を食べた樹状細胞がリンパ節へ行き、T細胞に「この相手だ」と<b>抗原提示</b>します。ここから獲得免疫です。",
+  "獲得免疫は<b>2本に分かれます</b>。左の細胞性免疫ではT細胞が増え、右の体液性免疫ではヘルパーT細胞がB細胞を活性化します。",
+  "左：ヘルパーT細胞がマクロファージを元気にします。右：B細胞が増えて<b>抗体産生細胞（形質細胞）</b>になります。",
+  "左：<b>キラーT細胞が感染細胞を直接こわす</b>。右：抗体産生細胞が<b>抗体</b>を出し、抗原と結合します（抗原抗体反応）。",
+  "右：抗体がくっついた抗原は、マクロファージなどの食作用でまとめて片づけられます。",
+  "戦いが終わっても、活性化したT細胞・B細胞の一部が<b>記憶細胞</b>として残ります。",
+  "同じ抗原がまた来たら<b>二次応答</b>。1回目よりずっと速く、たくさん抗体ができます。これが免疫記憶です。"
+];
+const CELLS = [
+  ["マクロファージ","nat","食細胞。食作用で異物を取りこむ。ヘルパーT細胞に活性化される"],
+  ["好中球","nat","食細胞。食作用で異物を取りこむ"],
+  ["樹状細胞","bridge","食細胞。リンパ節へ移動して抗原提示をする"],
+  ["NK細胞","nat","リンパ球。がん細胞や感染細胞を壊す"],
+  ["ヘルパーT細胞","bridge","マクロファージ・キラーT細胞・B細胞を活性化する司令役"],
+  ["キラーT細胞","cell","感染細胞を直接攻撃する"],
+  ["B細胞","hum","活性化されると増殖して抗体産生細胞になる"],
+  ["抗体産生細胞","hum","形質細胞。抗体をつくって体液中に放出する"],
+  ["記憶細胞","mem","活性化したT細胞・B細胞の一部。二次応答で働く"]
 ];
 
 /* ---------- 穴埋めデータ ---------- */
@@ -584,17 +652,64 @@ document.addEventListener("click",e=>{
   if(m && document.body.classList.contains("sheet")) m.classList.toggle("open");
 });
 
-/* ---------- 年表 ---------- */
-let tlReg = "all";
-function renderTL(){
-  const f = $("#tlFilters");
-  f.innerHTML = [["all","すべて"],...Object.keys(REG).map(r=>[r,r])]
-    .map(([k,l])=>`<button class="chip" data-r="${k}" aria-pressed="${k===tlReg}">${l}</button>`).join("");
-  $("#tl").innerHTML = TL.filter(e=>tlReg==="all"||e[1]===tlReg).map(([y,r,t,d,big])=>
-    `<li class="${big?"big":""}" style="--c:${REG[r]}"><span class="y">${y}</span>
-     <div class="ev"><span class="tag">${r}</span><b>${t}</b>${d?`<small>${d}</small>`:""}</div></li>`).join("");
+/* ---------- 流れ ---------- */
+const ARW = '<div class="arw"><svg viewBox="0 0 16 26" aria-hidden="true"><path d="M8 0V20M3 15L8 21L13 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>';
+const FORK = '<div class="fork"><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V12M25 12H75M25 12V30M75 12V30" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>';
+const JOIN = '<div class="fork"><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V18M75 0V18M25 18H75M50 18V32" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>';
+const stepOf = id => STEPS.findIndex(st=>st.includes(id))+1;
+function fbox(id, extra=""){
+  const [g,t,d,who,big] = F[id];
+  return `<div class="fbox${big?" big":""}" id="f-${id}" data-id="${id}" style="--c:${GC[g]}"><span class="no">${stepOf(id)}</span><span class="g">${GN[g]}</span><b>${t}</b><small>${d}</small>${who.length?`<div class="who">${who.map(w=>`<span>${w}</span>`).join("")}</div>`:""}${extra}</div>`;
 }
-$("#tlFilters").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b){tlReg=b.dataset.r; renderTL();}});
+const MEMO = `<div class="memo"><svg viewBox="0 0 300 130" role="img" aria-label="一次応答と二次応答の抗体量のグラフ">
+  <path d="M30 10V110H292" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="4" y="14">抗体</text><text x="4" y="28">の量</text><text x="252" y="126">時間</text>
+  <path d="M34 108C60 108 66 86 82 86C98 86 104 106 130 107" fill="none" stroke="${GC.mem}" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <path d="M150 108C165 108 170 22 190 20C215 18 230 70 288 84" fill="none" stroke="${GC.mem}" stroke-width="3"/>
+  <path d="M38 118V112M150 118V112" stroke="currentColor" stroke-width="1.5"/>
+  <text x="34" y="128" style="font-size:10px">1回目</text><text x="140" y="128" style="font-size:10px">2回目</text>
+  <text x="60" y="78">一次応答</text><text x="198" y="30">二次応答</text>
+</svg></div>`;
+function renderTL(){
+  const cellH = `<div class="lane-h" style="--c:${GC.cell}">細胞性免疫<small>T細胞が直接攻撃</small></div>`;
+  const humH = `<div class="lane-h" style="--c:${GC.hum}">体液性免疫<small>B細胞が抗体で攻撃</small></div>`;
+  $("#flow").innerHTML =
+    fbox("s1") + ARW + fbox("s2") + ARW + fbox("s3") + FORK +
+    `<div class="split"><div class="lane">${cellH}${ARW}${fbox("c1")}${ARW}${fbox("c2")}${ARW}${fbox("c3")}<div class="grow"></div></div>` +
+    `<div class="lane">${humH}${ARW}${fbox("h1")}${ARW}${fbox("h2")}${ARW}${fbox("h3")}${ARW}${fbox("h4")}</div></div>` +
+    JOIN + fbox("m1") + ARW + fbox("m2", MEMO);
+  $("#cells").innerHTML = CELLS.map(([n,g,d])=>`<button class="cell" data-n="${n}" aria-pressed="false" style="--c:${GC[g]}"><b>${n}</b><small>${d}</small></button>`).join("");
+}
+let flPos = -1;
+function showStep(){
+  const fl = $("#flow"), on = flPos>=0;
+  fl.classList.toggle("stepping", on);
+  $("#flDock").classList.toggle("on", on);
+  ["#flPrev","#flNext","#flAll"].forEach(x=>$(x).hidden=!on);
+  $("#flStep").hidden = on; $("#flSay").hidden = !on;
+  fl.querySelectorAll(".fbox").forEach(b=>{const k=stepOf(b.dataset.id)-1; b.classList.toggle("on",on&&k===flPos); b.classList.toggle("seen",on&&k<flPos);});
+  if(!on){$("#flN").textContent="";return;}
+  $("#flN").textContent = `ステップ ${flPos+1} / ${STEPS.length}`;
+  $("#flSay").innerHTML = SAY[flPos];
+  $("#flPrev").disabled = flPos===0; $("#flNext").disabled = flPos===STEPS.length-1;
+  const first = $("#f-"+STEPS[flPos][0]);
+  if(first) first.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+$("#flStep").addEventListener("click",()=>{flPos=0;showStep();});
+$("#flNext").addEventListener("click",()=>{if(flPos<STEPS.length-1){flPos++;showStep();}});
+$("#flPrev").addEventListener("click",()=>{if(flPos>0){flPos--;showStep();}});
+$("#flAll").addEventListener("click",()=>{flPos=-1;showStep();});
+$("#cells").addEventListener("click",e=>{
+  const b=e.target.closest(".cell"); if(!b) return;
+  const was=b.getAttribute("aria-pressed")==="true";
+  document.querySelectorAll(".cell").forEach(c=>c.setAttribute("aria-pressed","false"));
+  document.querySelectorAll(".fbox").forEach(f=>f.classList.remove("pick"));
+  if(was) return;
+  b.setAttribute("aria-pressed","true");
+  const hit=[...document.querySelectorAll(".fbox")].filter(f=>F[f.dataset.id][3].includes(b.dataset.n));
+  hit.forEach(f=>f.classList.add("pick"));
+  if(hit[0]) hit[0].scrollIntoView({block:"center",behavior:"smooth"});
+});
 
 /* ---------- 穴埋め ---------- */
 let clozeOrder = CLOZE.map((_,i)=>i);
