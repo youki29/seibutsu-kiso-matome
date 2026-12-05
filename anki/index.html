@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【1年2学期期末テスト範囲】生物基礎 一問一答・暗記カード（免疫・植生と遷移）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 落ち着いた学習ツール。開いてすぐ解ける。
+IDEA: 生物の図録と単語カード。藍色の帯の上に紙のカード。
+PICTURE: 一問一答はリストそのもの、暗記カードは大きな1枚のカード。
+COLOUR and TYPE: 深い海色 #12355b、空色 #8fd3ff、珊瑚色 #ff6b5a を差し色。Zen Kaku Gothic New。
+LAYOUT: 上に題とタブ、分野チップ、その下に本体。スマホで1列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fb,#0d1b2c);--card:light-dark(#fff,#15283f);--ink:light-dark(#14243a,#e8f0fa);
+--sub:light-dark(#5a6b80,#9fb2c8);--line:light-dark(#dbe3ee,#253c58);--sea:#2b3a67;--sky:#8fd3ff;--msea:light-dark(#d7ebf8,#10263d);--mland:light-dark(#f6f3ec,#2b4260);--mbd:light-dark(#b9b2a3,#4f6886);--mhl2:light-dark(#bfe3fa,#2f5f8a);--mjp:#ff8f80;--mru:light-dark(#b9a7d9,#7d6aa6);--mriv:light-dark(#7fb3dc,#4d7fae);--acc:#e0603f;--ok:light-dark(#1f7a4d,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+header{background:var(--sea);color:#fff;padding:22px max(5vw,16px) 0}
+h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.15;font-weight:900;text-wrap:balance}
+.lead{margin:6px 0 16px;color:#cfe3f5;font-size:14px}
+.tabs{display:flex;gap:4px}
+.tabs button{border:0;background:transparent;color:#cfe3f5;padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;min-height:40px;border-radius:999px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar .n{color:var(--sub);font-size:14px;margin-right:auto}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;min-height:44px;border-radius:10px;font-size:14px;font-weight:500}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+ol.qa{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qa li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.qa .c{font-size:12px;color:var(--sub)}
+.qa .q{font-weight:500;margin:2px 0 8px}
+.qa .a{display:block;width:100%;text-align:left;border:1px solid var(--sky);background:light-dark(#eef8ff,#183652);border-radius:8px;padding:8px 12px;min-height:44px}
+.qa .a.hid{border:1px dashed var(--line);background:transparent}
+.qa .a.hid .ans{display:none}.qa .a:not(.hid) .ph{display:none}
+.qa .ph{color:var(--sub);font-size:14px}
+.qa .map{margin-top:8px}
+.stage{display:grid;place-items:center;gap:14px}
+.prog{width:100%;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.flash{width:100%;max-width:560px;perspective:1200px;border:0;background:none;padding:0}
+.inner{display:grid;width:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;min-height:300px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px light-dark(#12355b22,#0006)}
+.face.back{transform:rotateY(180deg);background:var(--sea);color:#fff;border-color:var(--sea)}
+.face .c{position:absolute;top:14px;left:18px;font-size:12px;color:var(--sub)}
+.face.back .c{color:#cfe3f5}
+.face .t{font-size:clamp(18px,4.2vw,24px);font-weight:700;line-height:1.45}
+.face.wm{justify-content:flex-start;padding:40px 14px 34px}
+.face.wm .t{font-size:clamp(17px,3.8vw,21px)}
+.face .h{position:absolute;bottom:10px;font-size:12px;color:var(--sub)}
+.face.back .h{color:#cfe3f5}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mark{display:flex;gap:8px;width:100%;max-width:560px}
+.mark .btn{flex:1;font-weight:700}
+.mark .ok{color:var(--ok)}.mark .ng{color:var(--acc)}
+.count{color:var(--sub);font-size:14px}
+.done{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center;max-width:560px;width:100%}
+.done b{font-size:28px;display:block}
+.note{color:var(--sub);font-size:13px;margin-top:24px}
+[hidden]{display:none!important}
+.map{display:block;width:100%;height:auto;max-height:58vh;border-radius:10px;background:var(--msea)}
+.face .map{margin-top:12px}
+.sea{fill:var(--msea)}.land{fill:var(--mland);stroke:var(--mbd);stroke-width:.7;stroke-linejoin:round}
+.hl{fill:var(--acc)}.hl2{fill:var(--mhl2)}
+.jpn{fill:var(--mjp)}.rus{fill:var(--mru)}.mix{fill:url(#hatch)}.und{fill:light-dark(#fff,#e9eef5);stroke:var(--ink);stroke-width:1;stroke-dasharray:3 2}
+.rv{fill:none;stroke:var(--mriv);stroke-width:1.2}.rvh{fill:none;stroke:#1f6fd1;stroke-width:4;stroke-linecap:round}
+.lk{fill:var(--msea);stroke:var(--mbd);stroke-width:.6}.lkh{fill:#1f6fd1}
+.rg{fill:#b08a5a;fill-opacity:.4}.rgh{fill:var(--acc);fill-opacity:.8}
+.gl{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 5}.ln{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linejoin:round}
+.pt{fill:var(--acc);stroke:#fff;stroke-width:2.5}
+.map text{font-family:inherit;paint-order:stroke;stroke:var(--msea);stroke-width:5px;stroke-linejoin:round;fill:var(--ink)}
+.lb,.gt{font-size:24px;font-weight:700}.sm{font-size:20px;font-weight:500}
+.key{font-size:22px;font-weight:900}.key.r{fill:var(--mru)}.key.j{fill:var(--mjp)}.key.u{fill:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){.inner,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--mjp)"/><rect width="4" height="8" fill="var(--mru)"/></pattern></defs></svg>
+<header>
+  <h1>生物基礎 一問一答・暗記カード</h1>
+  <p class="lead">免疫（生体防御・自然免疫・獲得免疫・免疫と生活）と、植生と遷移。</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-list" aria-selected="true">一問一答</button>
+    <button role="tab" id="tab-card" aria-selected="false">暗記カード</button>
+  </div>
+</header>
+<main>
+  <div class="chips" id="chips"></div>
+
+  <section id="v-list">
+    <div class="bar">
+      <span class="n" id="ln"></span>
+      <button class="btn" id="l-shuf">ランダム順</button>
+      <button class="btn" id="l-toggle">答えを全部見せる</button>
+    </div>
+    <ol class="qa" id="qa"></ol>
+  </section>
+
+  <section id="v-card" hidden>
+    <div class="bar">
+      <span class="n" id="cn"></span>
+      <button class="btn" id="c-only">まだのカードだけ</button>
+      <button class="btn" id="c-shuf">シャッフル</button>
+      <button class="btn" id="c-reset">覚えた印を消す</button>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <p class="note">※問題集の問題をもとに、問い方を変えてまとめています。答えが載っていなかった問題は、教科書の内容から答えを書いています。覚えた印はこの端末に保存されます。</p>
+</main>
+<script>
+{
+const D = [{"id": 0, "c": "生体防御・自然免疫", "q": "病原体が体内に入るのを防ぐしくみと、入った病原体を排除するしくみをそれぞれ何という？", "a": "防ぐ：物理的・化学的な防御／排除する：免疫"}, {"id": 1, "c": "生体防御・自然免疫", "q": "皮膚の表面をおおう、死んだ細胞からなる層は？", "a": "角質層"}, {"id": 2, "c": "生体防御・自然免疫", "q": "気管や消化管の粘膜は、何を分泌して病原体の侵入を防ぐ？", "a": "粘液（気管では繊毛の運動でも異物を外へ送る）"}, {"id": 3, "c": "生体防御・自然免疫", "q": "皮膚や粘膜上皮にあり、細菌の細胞膜を破壊する物質は？", "a": "ディフェンシン"}, {"id": 4, "c": "生体防御・自然免疫", "q": "涙やだ液に含まれ、細菌の細胞壁を分解する酵素は？", "a": "リゾチーム"}, {"id": 5, "c": "生体防御・自然免疫", "q": "汗や皮脂は皮膚の表面を何性に保って、病原体の繁殖を防ぐ？", "a": "酸性（弱酸性）"}, {"id": 6, "c": "生体防御・自然免疫", "q": "正しい？　胃酸はわずかに酸性で、病原体の侵入を防いでいる", "a": "間違い（胃酸は強い酸性）"}, {"id": 7, "c": "生体防御・自然免疫", "q": "正しい？　汗は塩基性で、微生物の繁殖を防いでいる", "a": "間違い（汗は酸性）"}, {"id": 8, "c": "生体防御・自然免疫", "q": "正しい？　腸管の粘膜には多数の細菌（常在菌）がすみ、病原体の侵入を防いでいる", "a": "正しい"}, {"id": 9, "c": "生体防御・自然免疫", "q": "免疫に関わる組織・器官を挙げると？", "a": "骨髄・胸腺・扁桃・リンパ節・ひ臓・消化管など"}, {"id": 10, "c": "生体防御・自然免疫", "q": "食細胞にあたる3つの細胞は？", "a": "好中球・樹状細胞・マクロファージ"}, {"id": 11, "c": "生体防御・自然免疫", "q": "リンパ球にあたる細胞は？", "a": "ヘルパーT細胞・キラーT細胞・B細胞・NK細胞"}, {"id": 12, "c": "生体防御・自然免疫", "q": "強い殺菌作用をもち、食細胞のなかで最も数が多い白血球は？", "a": "好中球"}, {"id": 13, "c": "生体防御・自然免疫", "q": "食作用で病原体を取り込み、T細胞に提示する細胞は？", "a": "樹状細胞"}, {"id": 14, "c": "生体防御・自然免疫", "q": "自然免疫で働き、ウイルスなどに感染した細胞を攻撃するリンパ球は？", "a": "NK細胞（ナチュラルキラー細胞）"}, {"id": 15, "c": "生体防御・自然免疫", "q": "病原体に共通する特徴を幅広く認識し、食作用などで排除する免疫は？", "a": "自然免疫"}, {"id": 16, "c": "生体防御・自然免疫", "q": "病原体などの異物を細胞内に取り込む働きは？", "a": "食作用"}, {"id": 17, "c": "生体防御・自然免疫", "q": "自然免疫の反応で、局所が赤くはれ、熱や痛みをもつことを何という？", "a": "炎症"}, {"id": 18, "c": "生体防御・自然免疫", "q": "病原体を取り込んだ樹状細胞はどこへ移動し、何を誘導する？", "a": "リンパ節へ移動し、獲得免疫を誘導する"}, {"id": 19, "c": "生体防御・自然免疫", "q": "自然免疫の流れを順に並べると？", "a": "①傷口から病原体が侵入 → ②マクロファージや樹状細胞が認識し食作用で取り込む → ③マクロファージや体液成分が毛細血管の細胞どうしの結合をゆるめる → ④好中球やNK細胞が感染部位に集まる"}, {"id": 20, "c": "生体防御・自然免疫", "q": "自然免疫は、病原体の感染後どれくらいで効果が現れる？", "a": "数時間（細胞が増える必要がないため）"}, {"id": 21, "c": "生体防御・自然免疫", "q": "細菌を含む培地に好中球を加えると細菌数が減った。ここから推測できる好中球の働きは？", "a": "食作用によって細菌を取り込み、排除する"}, {"id": 22, "c": "生体防御・自然免疫", "q": "正しい？　NK細胞は、感染細胞を食作用で取り込んだ後、骨髄へ移動して獲得免疫を誘導する", "a": "間違い（リンパ節へ移動して獲得免疫を誘導するのは樹状細胞）"}, {"id": 23, "c": "獲得免疫", "q": "特定の物質を認識したリンパ球が、特異的に病原体を排除する免疫は？", "a": "獲得免疫（適応免疫）"}, {"id": 24, "c": "獲得免疫", "q": "リンパ球に認識される物質を総称して何という？", "a": "抗原"}, {"id": 25, "c": "獲得免疫", "q": "自己の成分に対して獲得免疫が起こらない状態は？", "a": "免疫寛容"}, {"id": 26, "c": "獲得免疫", "q": "樹状細胞が、取り込んだ病原体の断片をT細胞に示すことを何という？", "a": "抗原提示"}, {"id": 27, "c": "獲得免疫", "q": "抗原提示を受けて活性化し、増殖して感染細胞を特異的に破壊する細胞は？", "a": "キラーT細胞"}, {"id": 28, "c": "獲得免疫", "q": "活性化して増殖し、マクロファージやNK細胞の働きを強め、B細胞も活性化する細胞は？", "a": "ヘルパーT細胞"}, {"id": 29, "c": "獲得免疫", "q": "ヘルパーT細胞に活性化されて増殖し、何細胞に分化する？", "a": "B細胞が抗体産生細胞（形質細胞）に分化する"}, {"id": 30, "c": "獲得免疫", "q": "ヘルパーT細胞が活性化するのに必要なことは？", "a": "樹状細胞から抗原提示を直接受けること"}, {"id": 31, "c": "獲得免疫", "q": "B細胞が活性化するのに必要なことは？", "a": "同じ抗原を認識したヘルパーT細胞からの刺激"}, {"id": 32, "c": "獲得免疫", "q": "活性化したT細胞やB細胞の一部は何細胞となって残る？", "a": "記憶細胞"}, {"id": 33, "c": "獲得免疫", "q": "抗体をつくっているタンパク質は？", "a": "免疫グロブリン"}, {"id": 34, "c": "獲得免疫", "q": "抗体が抗原と特異的に結合する反応は？", "a": "抗原抗体反応"}, {"id": 35, "c": "獲得免疫", "q": "抗体が関わる免疫と、キラーT細胞や食細胞が直接排除する免疫をそれぞれ何という？", "a": "抗体：体液性免疫／直接：細胞性免疫"}, {"id": 36, "c": "獲得免疫", "q": "一度反応した抗原の情報が記憶されるしくみは？", "a": "免疫記憶"}, {"id": 37, "c": "獲得免疫", "q": "同じ抗原が再び侵入したときに起こる、急速で強い免疫反応は？", "a": "二次応答（1回目は一次応答）"}, {"id": 38, "c": "獲得免疫", "q": "他の個体の皮膚や臓器を移植したとき、定着せず脱落する反応は？", "a": "拒絶反応"}, {"id": 39, "c": "獲得免疫", "q": "拒絶反応で移植片を直接攻撃するリンパ球は？", "a": "キラーT細胞"}, {"id": 40, "c": "獲得免疫", "q": "一度皮膚片が脱落したマウスに、同じ系統の皮膚片をもう一度移植するとどうなる？", "a": "1回目より早く（5日ほどで）脱落する（二次応答）"}, {"id": 41, "c": "獲得免疫", "q": "抗原Xを注射し、40日後に抗原Xと抗原Yを一緒に注射した。抗体xと抗体yの量はどうなる？", "a": "抗体x：短時間で大量にできる（二次応答）／抗体y：1回目の抗体xと同じくらい（一次応答）"}, {"id": 42, "c": "獲得免疫", "q": "獲得免疫が効果を現すまでの時間は？", "a": "1週間以上（抗原を認識するリンパ球が増殖する必要があるため）"}, {"id": 43, "c": "獲得免疫", "q": "自然免疫と獲得免疫で、抗原の認識のしかたはどう違う？", "a": "自然免疫：病原体に共通する特徴を幅広く認識／獲得免疫：1種類の抗原を特異的に認識"}, {"id": 44, "c": "獲得免疫", "q": "免疫記憶があるのは、自然免疫と獲得免疫のどちら？", "a": "獲得免疫だけ"}, {"id": 45, "c": "獲得免疫", "q": "正しい？　二次応答では、効果が現れるまでの時間が一次応答より短い", "a": "正しい"}, {"id": 46, "c": "獲得免疫", "q": "正しい？　二次応答は二度目の感染で起こるので、抗体はほとんどつくられない", "a": "間違い（短時間で多量の抗体がつくられる）"}, {"id": 47, "c": "獲得免疫", "q": "正しい？　1つの抗体産生細胞は、複数種類の抗体をつくる", "a": "間違い（1種類の抗体だけをつくる）"}, {"id": 48, "c": "獲得免疫", "q": "正しい？　特定の型のインフルエンザウイルスには、特定のリンパ球しか反応できない", "a": "正しい"}, {"id": 49, "c": "獲得免疫", "q": "「個々の免疫細胞が幅広く病原体を認識する」「数時間で効果」「炎症」は、自然免疫と獲得免疫のどちら？", "a": "自然免疫"}, {"id": 50, "c": "獲得免疫", "q": "「抗体で排除」「キラーT細胞が直接攻撃」「記憶細胞」「予防接種に応用」は、自然免疫と獲得免疫のどちら？", "a": "獲得免疫"}, {"id": 51, "c": "獲得免疫", "q": "二次応答による現象の例は？", "a": "予防接種を受けた人が感染しても重症にならない／結核菌のタンパク質を注射すると赤くはれる（ツベルクリン反応）"}, {"id": 52, "c": "免疫と生活", "q": "自己の物質に対して免疫反応が起こり、組織が傷ついたり働きに異常が出たりする病気は？", "a": "自己免疫疾患"}, {"id": 53, "c": "免疫と生活", "q": "自己免疫疾患の例を3つ挙げると？", "a": "関節リウマチ・重症筋無力症・1型糖尿病"}, {"id": 54, "c": "免疫と生活", "q": "自己免疫疾患は、免疫のどのしくみに異常が起こって生じる？", "a": "免疫寛容"}, {"id": 55, "c": "免疫と生活", "q": "正しい？　2型糖尿病は自己免疫疾患の1つである", "a": "間違い（自己免疫疾患なのは1型糖尿病）"}, {"id": 56, "c": "免疫と生活", "q": "病原体以外の無害な異物に対する、過敏で不都合な獲得免疫反応は？", "a": "アレルギー（例：花粉症・ぜんそく）"}, {"id": 57, "c": "免疫と生活", "q": "アレルギーの原因となる物質（抗原）は？", "a": "アレルゲン"}, {"id": 58, "c": "免疫と生活", "q": "ハチの毒などで、急激な血圧低下や呼吸困難などの全身反応が起こることは？", "a": "アナフィラキシーショック"}, {"id": 59, "c": "免疫と生活", "q": "エイズの原因となるウイルスは？", "a": "HIV（ヒト免疫不全ウイルス）"}, {"id": 60, "c": "免疫と生活", "q": "HIVはどの細胞に感染して破壊する？", "a": "ヘルパーT細胞（そのため獲得免疫の働きが低下する）"}, {"id": 61, "c": "免疫と生活", "q": "正しい？　エイズは、HIVがB細胞に感染して破壊する病気である", "a": "間違い（感染するのはヘルパーT細胞）"}, {"id": 62, "c": "免疫と生活", "q": "エイズで免疫が低下し、ふつうは発症しない弱い病原体で発症する感染症は？", "a": "日和見感染症"}, {"id": 63, "c": "免疫と生活", "q": "弱毒化・無毒化した病原体や毒素を接種し、記憶細胞をつくらせて発症を防ぐ方法と、接種するものは？", "a": "予防接種／ワクチン"}, {"id": 64, "c": "免疫と生活", "q": "ワクチンを接種すると感染症の発症を防げるしくみは？", "a": "弱毒化した病原体などで記憶細胞をつくっておき、本物が侵入したときに二次応答ですばやく強く反応して排除するから"}, {"id": 65, "c": "免疫と生活", "q": "動物に抗原を注射してつくらせた抗体を含む血清を、患者に投与する治療法は？", "a": "血清療法（現在は主にヘビ毒の治療）"}, {"id": 66, "c": "免疫と生活", "q": "病気の原因物質などに対する抗体を使った治療薬は？", "a": "抗体医薬（関節リウマチなどの炎症の病気やがんに使う）"}, {"id": 67, "c": "免疫と生活", "q": "予防接種・血清療法・抗体医薬のうち、「主に予防に使う」のは？", "a": "予防接種（ほかの2つは主に治療）"}, {"id": 68, "c": "免疫と生活", "q": "ABO式血液型で、血液が凝集するのは何と何の反応？", "a": "赤血球の凝集原（抗原）と、血しょうの凝集素（抗体）の抗原抗体反応"}, {"id": 69, "c": "免疫と生活", "q": "A型の凝集原と凝集素は？", "a": "凝集原A／抗B抗体"}, {"id": 70, "c": "免疫と生活", "q": "B型の凝集原と凝集素は？", "a": "凝集原B／抗A抗体"}, {"id": 71, "c": "免疫と生活", "q": "AB型の凝集原と凝集素は？", "a": "凝集原AとB／凝集素なし"}, {"id": 72, "c": "免疫と生活", "q": "O型の凝集原と凝集素は？", "a": "凝集原なし／抗A抗体と抗B抗体"}, {"id": 73, "c": "免疫と生活", "q": "抗A抗体を含む血清で凝集し、抗B抗体を含む血清で凝集しない血液は何型？", "a": "A型"}, {"id": 74, "c": "免疫と生活", "q": "どちらの血清でも凝集しない血液は何型？", "a": "O型"}, {"id": 75, "c": "植生と光", "q": "ある地域に生育する植物の集まりは？", "a": "植生"}, {"id": 76, "c": "植生と光", "q": "個体数が多く、占める空間が最も大きく、植生の見た目を決める種は？", "a": "優占種"}, {"id": 77, "c": "植生と光", "q": "植生を森林・草原・荒原などに分ける、外観上のようすは？", "a": "相観"}, {"id": 78, "c": "植生と光", "q": "荒原・草原・森林の特徴は？", "a": "荒原：厳しい環境で植物がまばら／草原：主に草本で地表の50％以上をおおう、降水量が少なめ／森林：降水量が多く、樹木が密に生える"}, {"id": 79, "c": "植生と光", "q": "生物が環境に適応して発達させた、生活様式を反映した形態は？", "a": "生活形（例：広葉樹・針葉樹）"}, {"id": 80, "c": "植生と光", "q": "森林にみられる、垂直方向の層状の構造は？", "a": "階層構造（高木層・亜高木層・低木層・草本層・地表層）"}, {"id": 81, "c": "植生と光", "q": "高木の葉が見かけ上つながり、森林の表面をおおう部分は？", "a": "林冠"}, {"id": 82, "c": "植生と光", "q": "森林内で光が届きにくい、地表に近い部分は？", "a": "林床"}, {"id": 83, "c": "植生と光", "q": "森林内の光の強さは、高さによってどう変わる？", "a": "林冠で大きく弱まり、林床にはわずかしか届かない"}, {"id": 84, "c": "植生と光", "q": "光合成によって一定時間に吸収するCO₂の量は？", "a": "光合成速度"}, {"id": 85, "c": "植生と光", "q": "呼吸によって一定時間に放出するCO₂の量は？", "a": "呼吸速度"}, {"id": 86, "c": "植生と光", "q": "光合成速度から呼吸速度を引いた値は？", "a": "見かけの光合成速度"}, {"id": 87, "c": "植生と光", "q": "光合成速度と呼吸速度が等しく、CO₂の出入りが見かけ上なくなる光の強さは？", "a": "光補償点"}, {"id": 88, "c": "植生と光", "q": "それ以上光を強くしても光合成速度が大きくならない光の強さは？", "a": "光飽和点"}, {"id": 89, "c": "植生と光", "q": "植物が成長するには、光の強さはどうである必要がある？", "a": "光補償点より強い必要がある（光補償点では成長できない）"}, {"id": 90, "c": "植生と光", "q": "光合成速度を求めるには、見かけの光合成速度に何を足す？", "a": "呼吸速度"}, {"id": 91, "c": "植生と光", "q": "日当たりのよい場所に生え、光補償点と光飽和点が高い植物は？", "a": "陽生植物"}, {"id": 92, "c": "植生と光", "q": "弱い光の場所に生え、光補償点と光飽和点が低い植物は？", "a": "陰生植物"}, {"id": 93, "c": "植生と光", "q": "陰生植物の光補償点と陽生植物の光補償点の間の光の強さでは、それぞれ成長できる？", "a": "陰生植物は成長できるが、陽生植物は成長できない"}, {"id": 94, "c": "植生と光", "q": "弱い光で有利なのは陽生植物と陰生植物のどちら？強い光では？", "a": "弱い光：陰生植物／強い光：陽生植物"}, {"id": 95, "c": "植生と光", "q": "陽生植物の特徴を示す樹木と、その例は？", "a": "陽樹（アカマツ・コナラ）"}, {"id": 96, "c": "植生と光", "q": "芽ばえや幼木の時期に陰生植物の性質を示し、林床でも育つ樹木と、その例は？", "a": "陰樹（スダジイ・ブナ・タブノキ）"}, {"id": 97, "c": "植生と光", "q": "日当たりのよい場所につく葉と、悪い場所につく葉は？", "a": "陽葉／陰葉"}, {"id": 98, "c": "植生と光", "q": "陽葉と陰葉では、葉の大きさと厚さはどう違う？", "a": "陽葉：小さく厚い（葉肉が厚い）／陰葉：大きく薄い"}, {"id": 99, "c": "遷移と土壌", "q": "岩石が風化した砂や泥に、腐植（生物の遺骸が分解された有機物）が混じってできたものは？", "a": "土壌"}, {"id": 100, "c": "遷移と土壌", "q": "土壌の中の砂や腐植が、ミミズや菌類の活動で粒状のかたまりになった構造は？", "a": "団粒構造"}, {"id": 101, "c": "遷移と土壌", "q": "土壌がよく発達するのは森林・草原・荒原のどこ？", "a": "森林（草原では薄く、荒原では発達しにくい）"}, {"id": 102, "c": "遷移と土壌", "q": "植生が長い年月の間に変化していくことは？", "a": "遷移"}, {"id": 103, "c": "遷移と土壌", "q": "遷移の初期に現れる、貧栄養や乾燥に強い種は？", "a": "先駆種（パイオニア種）"}, {"id": 104, "c": "遷移と土壌", "q": "先駆種の例は？", "a": "地衣類・コケ植物・ススキ・イタドリ"}, {"id": 105, "c": "遷移と土壌", "q": "地衣類はどんな生物どうしが共生したもの？", "a": "光合成をする緑藻類やシアノバクテリアと、すみかや水分を与える菌類"}, {"id": 106, "c": "遷移と土壌", "q": "イタドリなど先駆種の種子は、主に何によって運ばれる？", "a": "風"}, {"id": 107, "c": "遷移と土壌", "q": "オオバヤシャブシが栄養分の少ない土地でも育てる理由は？", "a": "窒素固定をする細菌と共生しているから"}, {"id": 108, "c": "遷移と土壌", "q": "乾性遷移の順番は？", "a": "裸地・荒原 → 草原 → 低木林 → 陽樹林 → 混交林 → 陰樹林"}, {"id": 109, "c": "遷移と土壌", "q": "乾性遷移の各段階の代表的な植物は？", "a": "荒原：地衣類・コケ／草原：イタドリ・ススキ／低木林：ヤマツツジ・ヤシャブシ／陽樹林：アカマツ・コナラ／陰樹林：スダジイ・タブノキ・アラカシ"}, {"id": 110, "c": "遷移と土壌", "q": "陽樹林が混交林に変わる理由は？", "a": "陽樹林の林床は暗く陽樹の芽ばえは育たないが、陰樹の芽ばえは育つから"}, {"id": 111, "c": "遷移と土壌", "q": "遷移の最終段階で、構成種に大きな変化がなくなり安定した状態と、そのときの森林は？", "a": "極相（クライマックス）／極相林"}, {"id": 112, "c": "遷移と土壌", "q": "高木が枯れたり台風で倒れたりしてできる、林冠が途切れた空間は？", "a": "ギャップ"}, {"id": 113, "c": "遷移と土壌", "q": "ギャップが小さいときと大きいときで、育つ樹木はどう違う？", "a": "小さい：陰樹の幼木が育って埋める／大きい：陽樹が芽ばえて育つ"}, {"id": 114, "c": "遷移と土壌", "q": "多くの極相林が、陰樹に陽樹が点在するモザイク状になる理由は？", "a": "倒木などで大きなギャップができると、林床に光が差し込み、陽樹が育つから"}, {"id": 115, "c": "遷移と土壌", "q": "溶岩流跡地など、土壌も生物もない状態から始まる遷移は？", "a": "一次遷移"}, {"id": 116, "c": "遷移と土壌", "q": "山火事跡や伐採跡など、土壌が残った状態から始まる遷移は？", "a": "二次遷移"}, {"id": 117, "c": "遷移と土壌", "q": "二次遷移が一次遷移より速く進む理由は？", "a": "土壌がすでにあり、地中に種子や地下茎が残っているから"}, {"id": 118, "c": "遷移と土壌", "q": "陸上で始まる一次遷移と、湖沼から始まる一次遷移は？", "a": "乾性遷移／湿性遷移（湖沼 → 湿原 → 草原 → 森林）"}, {"id": 119, "c": "遷移と土壌", "q": "正しい？　湖沼の生態系では、植物プランクトンと動物プランクトンが生産者として働いている", "a": "間違い（動物プランクトンは消費者）"}, {"id": 120, "c": "遷移と土壌", "q": "正しい？　湖沼に土砂が堆積して陸地化すると、やがて森林になることがある", "a": "正しい"}, {"id": 121, "c": "遷移と土壌", "q": "遷移が進むと、種子の大きさ・数はどう変わる？", "a": "大きく、少なくなる（風で運ぶ小さい種子 → 動物が運ぶ大きい種子）"}, {"id": 122, "c": "遷移と土壌", "q": "遷移が進むと、地表に届く光・地表の湿度・土壌はどう変わる？", "a": "光：弱くなる／湿度：高くなる／土壌：厚く発達する"}, {"id": 123, "c": "遷移と土壌", "q": "遷移が進むと、優占種の高さと階層構造はどう変わる？", "a": "高くなる／複雑になる"}, {"id": 124, "c": "遷移と土壌", "q": "噴出年代が古い溶岩の上ほど、植生はどうなっている？", "a": "遷移が進み、植生が高く、植物体量が多く、地表は暗い"}, {"id": 125, "c": "遷移と土壌", "q": "極相林（陰樹林）の植物の種数が、混交林より少ない理由は？", "a": "混交林には陽樹と陰樹の両方が生えるが、陰樹林では陽樹がみられなくなるから"}, {"id": 126, "c": "遷移と土壌", "q": "草原を人が火入れや刈取りで管理し続けるとどうなる？（共通テスト改題）", "a": "遷移が進まず草原が保たれ、伝統的な管理（2年に1回）では希少な草本の種数も多く保たれる"}];
+const mapSvg=d=>d.m?`<svg class="map" viewBox="0 0 600 ${d.m.h}" role="img" aria-label="地図">${d.m.s}</svg>`:"";
+
+const CATS = ['すべて',...new Set(D.map(d=>d.c))];
+const KEY='seibutsu-anki-2';
+let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const known=new Set(saved.known||[]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({known:[...known]}))}catch(e){}};
+
+let cat='すべて', listOrder=null, showAll=false;
+let deck=[], pos=0, onlyNew=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>D.filter(d=>cat==='すべて'||d.c===cat);
+
+function chips(){
+  $('#chips').innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function renderList(){
+  let items=pool();
+  if(listOrder) items=listOrder.filter(d=>cat==='すべて'||d.c===cat);
+  $('#ln').textContent=`${items.length}問`;
+  $('#l-toggle').textContent=showAll?'答えを全部隠す':'答えを全部見せる';
+  $('#qa').innerHTML=items.map((d,i)=>`<li><div class="c">${i+1}．${esc(d.c)}</div><div class="q">${esc(d.q)}</div><button class="a${showAll?'':' hid'}"><span class="ph">タップで答え${d.m?'（地図つき）':''}</span><span class="ans"><b>${esc(d.a)}</b>${mapSvg(d)}</span></button></li>`).join('');
+}
+function buildDeck(sh){
+  let p=pool(); if(onlyNew) p=p.filter(d=>!known.has(d.id));
+  deck=sh?shuffle(p):p; pos=0; renderCard();
+}
+function renderCard(){
+  const total=pool().length, k=pool().filter(d=>known.has(d.id)).length;
+  $('#cn').textContent=`覚えた ${k} / ${total}枚`;
+  $('#c-only').textContent=onlyNew?'全部のカード':'まだのカードだけ';
+  const st=$('#stage');
+  if(!deck.length){
+    st.innerHTML=`<div class="done"><b>${onlyNew?'全部覚えました！':'カードがありません'}</b><p>${onlyNew?'「全部のカード」で見直すか、別の分野に進もう。':''}</p></div>`;return;
+  }
+  if(pos>=deck.length){
+    const k2=deck.filter(d=>known.has(d.id)).length;
+    st.innerHTML=`<div class="done"><b>${k2} / ${deck.length}</b><p>この回で「覚えた」にしたカードの数です。</p><button class="btn main" id="again">もう一周</button></div>`;
+    $('#again').onclick=()=>buildDeck(true);return;
+  }
+  const d=deck[pos];
+  st.innerHTML=`<div class="prog"><i style="width:${pos/deck.length*100}%"></i></div>
+  <button class="flash" id="flash" aria-label="カードをめくる">
+   <div class="inner"><div class="face"><span class="c">${esc(d.c)}${known.has(d.id)?'・覚えた':''}</span><div class="t">${esc(d.q)}</div><span class="h">タップでめくる</span></div>
+   <div class="face back${d.m?' wm':''}"><span class="c">答え</span><div class="t">${esc(d.a)}</div>${mapSvg(d)}<span class="h">タップで問題に戻る</span></div></div>
+  </button>
+  <div class="mark"><button class="btn ng" id="ng">まだ</button><button class="btn ok" id="ok">覚えた</button></div>
+  <div class="nav"><button class="btn" id="prev" ${pos?'':'disabled'}>← 前へ</button><span class="count">${pos+1} / ${deck.length}</span><button class="btn" id="next">次へ →</button></div>`;
+  $('#flash').onclick=e=>e.currentTarget.classList.toggle('flip');
+  $('#ok').onclick=()=>{known.add(d.id);save();pos++;renderCard()};
+  $('#ng').onclick=()=>{known.delete(d.id);save();pos++;renderCard()};
+  $('#prev').onclick=()=>{if(pos){pos--;renderCard()}};
+  $('#next').onclick=()=>{pos++;renderCard()};
+}
+function setView(v){
+  $('#tab-list').setAttribute('aria-selected',v==='list');
+  $('#tab-card').setAttribute('aria-selected',v==='card');
+  $('#v-list').hidden=v!=='list'; $('#v-card').hidden=v!=='card';
+  if(v==='card'&&!deck.length&&pos===0) buildDeck(false);
+}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips();renderList();buildDeck(false)};
+$('#qa').onclick=e=>{const b=e.target.closest('.a');if(b)b.classList.toggle('hid')};
+$('#l-toggle').onclick=()=>{showAll=!showAll;renderList()};
+$('#l-shuf').onclick=()=>{listOrder=shuffle(D);renderList()};
+$('#c-shuf').onclick=()=>buildDeck(true);
+$('#c-only').onclick=()=>{onlyNew=!onlyNew;buildDeck(false)};
+$('#c-reset').onclick=()=>{pool().forEach(d=>known.delete(d.id));save();buildDeck(false)};
+$('#tab-list').onclick=()=>setView('list');
+$('#tab-card').onclick=()=>setView('card');
+document.addEventListener('keydown',e=>{
+  if($('#v-card').hidden)return;
+  if(e.key==='ArrowRight'){pos=Math.min(pos+1,deck.length);renderCard()}
+  else if(e.key==='ArrowLeft'&&pos){pos--;renderCard()}
+  else if(e.key===' '&&$('#flash')){e.preventDefault();$('#flash').classList.toggle('flip')}
+});
+chips();renderList();buildDeck(false);
+}
+</script>
+</body>
+</html>
